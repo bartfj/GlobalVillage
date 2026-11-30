@@ -157,7 +157,19 @@ void main() {
             );
             expect(e.accepts(e.answer), isTrue);
             if (e.type == ExerciseType.wordBank) {
-              expect(e.tokens.join(e.tokenSeparator), e.answer);
+              if (track.language == LearningLanguage.chinese) {
+                expect(e.tokens.join(e.tokenSeparator), e.answer);
+              } else {
+                final needed = e.answer.split(e.tokenSeparator);
+                for (final part in needed) {
+                  expect(e.tokens, contains(part), reason: e.id);
+                }
+                expect(
+                  e.tokens.length,
+                  greaterThan(needed.length),
+                  reason: '${e.id} should include distractor tokens',
+                );
+              }
             }
             if (e.type == ExerciseType.translateChoice) {
               expect(e.options.toSet().length, 4);
@@ -690,7 +702,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('Listen and choose the tone you hear'), findsOneWidget);
+    expect(find.text('听一听，选出你听到的声调'), findsOneWidget);
     expect(tts.exercises, [exercise]);
 
     await tester.tap(find.byIcon(Icons.volume_up_rounded));

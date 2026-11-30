@@ -2,12 +2,12 @@
   "id": "chineseZero",
   "title": "中文零基础",
   "language": "chinese",
-  "explanationLanguage": "english",
+  "explanationLanguage": "chinese",
   "units": [
     {
       "id": "zh_u1",
       "title": "拼音与声调",
-      "description": "Pinyin and tones",
+      "description": "拼音和声调",
       "lessons": [
         {
           "id": "zh_u1l1",
@@ -17,7 +17,7 @@
               "id": "zh_u1l1e1",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: mother (pinyin, first tone)",
+              "prompt": "选择：妈妈（一声）",
               "sentence": "mā",
               "answer": "mā",
               "options": [
@@ -34,7 +34,7 @@
               "id": "zh_u1l1e2",
               "type": "listeningChoice",
               "language": "chinese",
-              "prompt": "Listen and choose the tone you hear",
+              "prompt": "听一听，选出你听到的声调",
               "sentence": "má",
               "answer": "má",
               "options": [
@@ -51,7 +51,7 @@
               "id": "zh_u1l1e3",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: horse (pinyin, third tone)",
+              "prompt": "选择：马（三声）",
               "sentence": "mǎ",
               "answer": "mǎ",
               "options": [
@@ -68,7 +68,7 @@
               "id": "zh_u1l1e4",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: scold (pinyin, fourth tone)",
+              "prompt": "选择：骂（四声）",
               "sentence": "mà",
               "answer": "mà",
               "options": [
@@ -85,7 +85,7 @@
               "id": "zh_u1l1e5",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: mother (pinyin, first tone)",
+              "prompt": "选择带声调拼音：妈妈（一声）",
               "sentence": "mā",
               "answer": "mā",
               "options": [
@@ -101,7 +101,7 @@
               "id": "zh_u1l1e6",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: hemp (pinyin, second tone)",
+              "prompt": "选择带声调拼音：麻（二声）",
               "sentence": "má",
               "answer": "má",
               "options": [
@@ -117,7 +117,7 @@
               "id": "zh_u1l1e7",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: horse (pinyin, third tone)",
+              "prompt": "选择带声调拼音：马（三声）",
               "sentence": "mǎ",
               "answer": "mǎ",
               "options": [
@@ -133,23 +133,25 @@
               "id": "zh_u1l1e8",
               "type": "translateInput",
               "language": "chinese",
-              "prompt": "Write tone-marked pinyin: scold (pinyin, fourth tone)",
+              "prompt": "写出带声调拼音：骂（四声）",
               "sentence": "mà",
               "answer": "mà",
               "options": [],
               "tokens": [],
-              "tokenSeparator": ""
+              "tokenSeparator": "",
+              "support": "骂"
             },
             {
               "id": "zh_u1l1e9",
               "type": "translateInput",
               "language": "chinese",
-              "prompt": "Write tone-marked pinyin: mother (pinyin, first tone)",
+              "prompt": "写出带声调拼音：妈妈（一声）",
               "sentence": "mā",
               "answer": "mā",
               "options": [],
               "tokens": [],
-              "tokenSeparator": ""
+              "tokenSeparator": "",
+              "support": "妈"
             }
           ]
         },
@@ -161,7 +163,7 @@
               "id": "zh_u1l2e1",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: eight (pinyin, first tone)",
+              "prompt": "选择：八（一声）",
               "sentence": "bā",
               "answer": "bā",
               "options": [
@@ -178,7 +180,7 @@
               "id": "zh_u1l2e2",
               "type": "listeningChoice",
               "language": "chinese",
-              "prompt": "Listen and choose the tone you hear",
+              "prompt": "听一听，选出你听到的声调",
               "sentence": "bá",
               "answer": "bá",
               "options": [
@@ -195,7 +197,7 @@
               "id": "zh_u1l2e3",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: hold (pinyin, third tone)",
+              "prompt": "选择：把（三声）",
               "sentence": "bǎ",
               "answer": "bǎ",
               "options": [
@@ -212,7 +214,7 @@
               "id": "zh_u1l2e4",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: dad (pinyin, fourth tone)",
+              "prompt": "选择：爸（四声）",
               "sentence": "bà",
               "answer": "bà",
               "options": [
@@ -229,7 +231,7 @@
               "id": "zh_u1l2e5",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: eight (pinyin, first tone)",
+              "prompt": "选择带声调拼音：八（一声）",
               "sentence": "bā",
               "answer": "bā",
               "options": [
@@ -245,7 +247,7 @@
               "id": "zh_u1l2e6",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: pull out (pinyin, second tone)",
+              "prompt": "选择带声调拼音：拔（二声）",
               "sentence": "bá",
               "answer": "bá",
               "options": [
@@ -261,7 +263,7 @@
               "id": "zh_u1l2e7",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: hold (pinyin, third tone)",
+              "prompt": "选择带声调拼音：把（三声）",
               "sentence": "bǎ",
               "answer": "bǎ",
               "options": [
@@ -277,23 +279,25 @@
               "id": "zh_u1l2e8",
               "type": "translateInput",
               "language": "chinese",
-              "prompt": "Write tone-marked pinyin: dad (pinyin, fourth tone)",
+              "prompt": "写出带声调拼音：爸（四声）",
               "sentence": "bà",
               "answer": "bà",
               "options": [],
               "tokens": [],
-              "tokenSeparator": ""
+              "tokenSeparator": "",
+              "support": "爸"
             },
             {
               "id": "zh_u1l2e9",
               "type": "translateInput",
               "language": "chinese",
-              "prompt": "Write tone-marked pinyin: eight (pinyin, first tone)",
+              "prompt": "写出带声调拼音：八（一声）",
               "sentence": "bā",
               "answer": "bā",
               "options": [],
               "tokens": [],
-              "tokenSeparator": ""
+              "tokenSeparator": "",
+              "support": "八"
             }
           ]
         },
@@ -305,7 +309,7 @@
               "id": "zh_u1l3e1",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: mother (pinyin, first tone)",
+              "prompt": "选择：妈妈（一声）",
               "sentence": "mā",
               "answer": "mā",
               "options": [
@@ -322,7 +326,7 @@
               "id": "zh_u1l3e2",
               "type": "listeningChoice",
               "language": "chinese",
-              "prompt": "Listen and choose the tone you hear",
+              "prompt": "听一听，选出你听到的声调",
               "sentence": "mǎ",
               "answer": "mǎ",
               "options": [
@@ -339,7 +343,7 @@
               "id": "zh_u1l3e3",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: eight (pinyin, first tone)",
+              "prompt": "选择：八（一声）",
               "sentence": "bā",
               "answer": "bā",
               "options": [
@@ -356,7 +360,7 @@
               "id": "zh_u1l3e4",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: hold (pinyin, third tone)",
+              "prompt": "选择：把（三声）",
               "sentence": "bǎ",
               "answer": "bǎ",
               "options": [
@@ -373,7 +377,7 @@
               "id": "zh_u1l3e5",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: mother (pinyin, first tone)",
+              "prompt": "选择带声调拼音：妈妈（一声）",
               "sentence": "mā",
               "answer": "mā",
               "options": [
@@ -389,7 +393,7 @@
               "id": "zh_u1l3e6",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: horse (pinyin, third tone)",
+              "prompt": "选择带声调拼音：马（三声）",
               "sentence": "mǎ",
               "answer": "mǎ",
               "options": [
@@ -405,7 +409,7 @@
               "id": "zh_u1l3e7",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: eight (pinyin, first tone)",
+              "prompt": "选择带声调拼音：八（一声）",
               "sentence": "bā",
               "answer": "bā",
               "options": [
@@ -421,23 +425,25 @@
               "id": "zh_u1l3e8",
               "type": "translateInput",
               "language": "chinese",
-              "prompt": "Write tone-marked pinyin: hold (pinyin, third tone)",
+              "prompt": "写出带声调拼音：把（三声）",
               "sentence": "bǎ",
               "answer": "bǎ",
               "options": [],
               "tokens": [],
-              "tokenSeparator": ""
+              "tokenSeparator": "",
+              "support": "把"
             },
             {
               "id": "zh_u1l3e9",
               "type": "translateInput",
               "language": "chinese",
-              "prompt": "Write tone-marked pinyin: mother (pinyin, first tone)",
+              "prompt": "写出带声调拼音：妈妈（一声）",
               "sentence": "mā",
               "answer": "mā",
               "options": [],
               "tokens": [],
-              "tokenSeparator": ""
+              "tokenSeparator": "",
+              "support": "妈"
             }
           ]
         },
@@ -449,7 +455,7 @@
               "id": "zh_u1l4e1",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: hemp (pinyin, second tone)",
+              "prompt": "选择：麻（二声）",
               "sentence": "má",
               "answer": "má",
               "options": [
@@ -466,7 +472,7 @@
               "id": "zh_u1l4e2",
               "type": "listeningChoice",
               "language": "chinese",
-              "prompt": "Listen and choose the tone you hear",
+              "prompt": "听一听，选出你听到的声调",
               "sentence": "mà",
               "answer": "mà",
               "options": [
@@ -483,7 +489,7 @@
               "id": "zh_u1l4e3",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: pull out (pinyin, second tone)",
+              "prompt": "选择：拔（二声）",
               "sentence": "bá",
               "answer": "bá",
               "options": [
@@ -500,7 +506,7 @@
               "id": "zh_u1l4e4",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose: dad (pinyin, fourth tone)",
+              "prompt": "选择：爸（四声）",
               "sentence": "bà",
               "answer": "bà",
               "options": [
@@ -517,7 +523,7 @@
               "id": "zh_u1l4e5",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: hemp (pinyin, second tone)",
+              "prompt": "选择带声调拼音：麻（二声）",
               "sentence": "má",
               "answer": "má",
               "options": [
@@ -533,7 +539,7 @@
               "id": "zh_u1l4e6",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: scold (pinyin, fourth tone)",
+              "prompt": "选择带声调拼音：骂（四声）",
               "sentence": "mà",
               "answer": "mà",
               "options": [
@@ -549,7 +555,7 @@
               "id": "zh_u1l4e7",
               "type": "translateChoice",
               "language": "chinese",
-              "prompt": "Choose the tone-marked pinyin: pull out (pinyin, second tone)",
+              "prompt": "选择带声调拼音：拔（二声）",
               "sentence": "bá",
               "answer": "bá",
               "options": [
@@ -565,23 +571,25 @@
               "id": "zh_u1l4e8",
               "type": "translateInput",
               "language": "chinese",
-              "prompt": "Write tone-marked pinyin: dad (pinyin, fourth tone)",
+              "prompt": "写出带声调拼音：爸（四声）",
               "sentence": "bà",
               "answer": "bà",
               "options": [],
               "tokens": [],
-              "tokenSeparator": ""
+              "tokenSeparator": "",
+              "support": "爸"
             },
             {
               "id": "zh_u1l4e9",
               "type": "translateInput",
               "language": "chinese",
-              "prompt": "Write tone-marked pinyin: hemp (pinyin, second tone)",
+              "prompt": "写出带声调拼音：麻（二声）",
               "sentence": "má",
               "answer": "má",
               "options": [],
               "tokens": [],
-              "tokenSeparator": ""
+              "tokenSeparator": "",
+              "support": "麻"
             }
           ]
         }

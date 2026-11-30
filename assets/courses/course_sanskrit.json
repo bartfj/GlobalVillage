@@ -90,9 +90,12 @@
               "answer": "namaste",
               "options": [],
               "tokens": [
-                "namaste"
+                "namaste",
+                "nāma",
+                "mama"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नमस्ते"
             },
             {
               "id": "sa_u3l1e6",
@@ -103,9 +106,12 @@
               "answer": "mama",
               "options": [],
               "tokens": [
-                "mama"
+                "mama",
+                "namaste",
+                "nāma"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "मम"
             },
             {
               "id": "sa_u3l1e7",
@@ -116,9 +122,12 @@
               "answer": "nāma",
               "options": [],
               "tokens": [
-                "nāma"
+                "nāma",
+                "mama",
+                "namaste"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नाम"
             },
             {
               "id": "sa_u3l1e8",
@@ -129,7 +138,8 @@
               "answer": "mama nāma",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "मम नाम"
             },
             {
               "id": "sa_u3l1e9",
@@ -140,7 +150,8 @@
               "answer": "namaste",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नमस्ते"
             }
           ]
         },
@@ -225,9 +236,13 @@
               "answer": "āma",
               "options": [],
               "tokens": [
-                "āma"
+                "āma",
+                "maṭa",
+                "kāka",
+                "naṭa"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "आम"
             },
             {
               "id": "sa_u3l2e6",
@@ -238,9 +253,13 @@
               "answer": "kāka",
               "options": [],
               "tokens": [
-                "kāka"
+                "kāka",
+                "āma",
+                "naṭa",
+                "maṭa"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "काक"
             },
             {
               "id": "sa_u3l2e7",
@@ -251,9 +270,13 @@
               "answer": "naṭa",
               "options": [],
               "tokens": [
-                "naṭa"
+                "naṭa",
+                "maṭa",
+                "āma",
+                "kāka"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नट"
             },
             {
               "id": "sa_u3l2e8",
@@ -264,7 +287,8 @@
               "answer": "maṭa",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "मट"
             },
             {
               "id": "sa_u3l2e9",
@@ -275,7 +299,8 @@
               "answer": "āma",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "आम"
             }
           ]
         },
@@ -360,9 +385,13 @@
               "answer": "namaste",
               "options": [],
               "tokens": [
-                "namaste"
+                "namaste",
+                "āma",
+                "naṭa",
+                "nāma"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नमस्ते"
             },
             {
               "id": "sa_u3l3e6",
@@ -373,9 +402,13 @@
               "answer": "nāma",
               "options": [],
               "tokens": [
-                "nāma"
+                "nāma",
+                "naṭa",
+                "namaste",
+                "āma"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नाम"
             },
             {
               "id": "sa_u3l3e7",
@@ -386,9 +419,13 @@
               "answer": "āma",
               "options": [],
               "tokens": [
-                "āma"
+                "āma",
+                "nāma",
+                "namaste",
+                "naṭa"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "आम"
             },
             {
               "id": "sa_u3l3e8",
@@ -399,7 +436,8 @@
               "answer": "naṭa",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नट"
             },
             {
               "id": "sa_u3l3e9",
@@ -410,7 +448,8 @@
               "answer": "namaste",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नमस्ते"
             }
           ]
         },
@@ -495,9 +534,13 @@
               "answer": "mama",
               "options": [],
               "tokens": [
-                "mama"
+                "mama",
+                "nāma",
+                "maṭa",
+                "kāka"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "मम"
             },
             {
               "id": "sa_u3l4e6",
@@ -509,9 +552,12 @@
               "options": [],
               "tokens": [
                 "mama",
-                "nāma"
+                "nāma",
+                "maṭa",
+                "kāka"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "मम नाम"
             },
             {
               "id": "sa_u3l4e7",
@@ -522,9 +568,13 @@
               "answer": "kāka",
               "options": [],
               "tokens": [
-                "kāka"
+                "kāka",
+                "mama",
+                "nāma",
+                "maṭa"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "काक"
             },
             {
               "id": "sa_u3l4e8",
@@ -535,7 +585,8 @@
               "answer": "maṭa",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "मट"
             },
             {
               "id": "sa_u3l4e9",
@@ -546,7 +597,8 @@
               "answer": "mama",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "मम"
             }
           ]
         }
@@ -638,9 +690,13 @@
               "answer": "ahaṃ",
               "options": [],
               "tokens": [
-                "ahaṃ"
+                "ahaṃ",
+                "paṭhasi",
+                "tvam",
+                "paṭhāmi"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अहम्"
             },
             {
               "id": "sa_u4l1e6",
@@ -651,9 +707,13 @@
               "answer": "tvam",
               "options": [],
               "tokens": [
-                "tvam"
+                "tvam",
+                "ahaṃ",
+                "paṭhasi",
+                "paṭhāmi"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त्वम्"
             },
             {
               "id": "sa_u4l1e7",
@@ -665,9 +725,12 @@
               "options": [],
               "tokens": [
                 "ahaṃ",
-                "paṭhāmi"
+                "paṭhāmi",
+                "paṭhasi",
+                "tvam"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अहं पठामि"
             },
             {
               "id": "sa_u4l1e8",
@@ -678,7 +741,8 @@
               "answer": "tvam paṭhasi",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त्वं पठसि"
             },
             {
               "id": "sa_u4l1e9",
@@ -689,7 +753,8 @@
               "answer": "ahaṃ",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अहम्"
             }
           ]
         },
@@ -775,9 +840,12 @@
               "options": [],
               "tokens": [
                 "naṭaḥ",
-                "paṭhati"
+                "paṭhati",
+                "gacchati",
+                "ahaṃ"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नटः पठति"
             },
             {
               "id": "sa_u4l2e6",
@@ -789,9 +857,12 @@
               "options": [],
               "tokens": [
                 "ahaṃ",
-                "gacchāmi"
+                "gacchāmi",
+                "tvam",
+                "gacchati"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अहं गच्छामि"
             },
             {
               "id": "sa_u4l2e7",
@@ -803,9 +874,12 @@
               "options": [],
               "tokens": [
                 "tvam",
-                "gacchasi"
+                "gacchasi",
+                "paṭhati",
+                "gacchati"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त्वं गच्छसि"
             },
             {
               "id": "sa_u4l2e8",
@@ -816,7 +890,8 @@
               "answer": "naṭaḥ gacchati",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नटः गच्छति"
             },
             {
               "id": "sa_u4l2e9",
@@ -827,7 +902,8 @@
               "answer": "naṭaḥ paṭhati",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नटः पठति"
             }
           ]
         },
@@ -912,9 +988,13 @@
               "answer": "ahaṃ",
               "options": [],
               "tokens": [
-                "ahaṃ"
+                "ahaṃ",
+                "naṭaḥ",
+                "paṭhāmi",
+                "gacchasi"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अहम्"
             },
             {
               "id": "sa_u4l3e6",
@@ -926,9 +1006,12 @@
               "options": [],
               "tokens": [
                 "ahaṃ",
-                "paṭhāmi"
+                "paṭhāmi",
+                "paṭhati",
+                "naṭaḥ"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अहं पठामि"
             },
             {
               "id": "sa_u4l3e7",
@@ -940,9 +1023,12 @@
               "options": [],
               "tokens": [
                 "naṭaḥ",
-                "paṭhati"
+                "paṭhati",
+                "tvam",
+                "paṭhāmi"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नटः पठति"
             },
             {
               "id": "sa_u4l3e8",
@@ -953,7 +1039,8 @@
               "answer": "tvam gacchasi",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त्वं गच्छसि"
             },
             {
               "id": "sa_u4l3e9",
@@ -964,7 +1051,8 @@
               "answer": "ahaṃ",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अहम्"
             }
           ]
         },
@@ -1049,9 +1137,13 @@
               "answer": "tvam",
               "options": [],
               "tokens": [
-                "tvam"
+                "tvam",
+                "ahaṃ",
+                "paṭhasi",
+                "gacchāmi"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त्वम्"
             },
             {
               "id": "sa_u4l4e6",
@@ -1063,9 +1155,12 @@
               "options": [],
               "tokens": [
                 "tvam",
-                "paṭhasi"
+                "paṭhasi",
+                "gacchāmi",
+                "ahaṃ"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त्वं पठसि"
             },
             {
               "id": "sa_u4l4e7",
@@ -1077,9 +1172,12 @@
               "options": [],
               "tokens": [
                 "ahaṃ",
-                "gacchāmi"
+                "gacchāmi",
+                "tvam",
+                "gacchati"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अहं गच्छामि"
             },
             {
               "id": "sa_u4l4e8",
@@ -1090,7 +1188,8 @@
               "answer": "naṭaḥ gacchati",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "नटः गच्छति"
             },
             {
               "id": "sa_u4l4e9",
@@ -1101,7 +1200,8 @@
               "answer": "tvam",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त्वम्"
             }
           ]
         }

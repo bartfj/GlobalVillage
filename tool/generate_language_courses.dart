@@ -5,15 +5,15 @@ import 'dart:math';
 // Target, teaching translation, reading support, explicit word blocks.
 const material = {
   'chinese': '''
-拼音与声调|Pinyin and tones
-mā~mother (pinyin, first tone)~妈~mā
-má~hemp (pinyin, second tone)~麻~má
-mǎ~horse (pinyin, third tone)~马~mǎ
-mà~scold (pinyin, fourth tone)~骂~mà
-bā~eight (pinyin, first tone)~八~bā
-bá~pull out (pinyin, second tone)~拔~bá
-bǎ~hold (pinyin, third tone)~把~bǎ
-bà~dad (pinyin, fourth tone)~爸~bà
+拼音与声调|拼音和声调
+mā~妈妈（一声）~妈~mā
+má~麻（二声）~麻~má
+mǎ~马（三声）~马~mǎ
+mà~骂（四声）~骂~mà
+bā~八（一声）~八~bā
+bá~拔（二声）~拔~bá
+bǎ~把（三声）~把~bǎ
+bà~爸（四声）~爸~bà
 
 问候与介绍|Greetings and introductions
 你好~Hello~nǐ hǎo~你|好
@@ -116,7 +116,7 @@ const _courseSpecs = [
     id: 'chineseZero',
     title: '中文零基础',
     language: 'chinese',
-    explanationLanguage: 'english',
+    explanationLanguage: 'chinese',
     unitIndexes: [0],
   ),
   _CourseSpec(
@@ -152,13 +152,39 @@ const _chineseSingleBlockChoices = [
   ['一', '二', '三', '四'],
 ];
 
+/// 中文组句仍只用答案词块；梵文补课内干扰词块，避免单选项无脑点。
+List<String> _wordBankTokens({
+  required bool chinese,
+  required List<String> answerBlocks,
+  required List<List<String>> selected,
+  required String exerciseId,
+}) {
+  if (chinese) return answerBlocks;
+
+  final tokens = List<String>.from(answerBlocks);
+  final pool = <String>[];
+  for (final target in selected) {
+    for (final part in target[3].split('|')) {
+      if (!tokens.contains(part) && !pool.contains(part)) {
+        pool.add(part);
+      }
+    }
+  }
+  pool.shuffle(Random(exerciseId.hashCode));
+  for (final part in pool) {
+    if (tokens.length >= 4) break;
+    tokens.add(part);
+  }
+  return tokens;
+}
+
 Map<String, String> generateLanguageCourses({bool write = true}) {
   final output = <String, String>{};
   final ledger = StringBuffer(
     '# 中文与梵文课程台账\n\n'
     '中文、梵文各分两条系统课程：零基础课只含拼音/字母单元，入门课承接词句与使用场景。'
-    '每单元8条核心语料交错复现。中文英语解释，梵文中文解释。'
-    '梵文题目要求IAST输入，天城体仅作识读支架。'
+    '每单元8条核心语料交错复现。中文零基础用中文题干；普通话入门仍用英语解释；梵文中文解释。'
+    '梵文题目要求IAST输入，天城体仅作识读支架；组句题含干扰词块。'
     '中文零基础单元含听音辨调题（系统中文语音或内置音频）；两者均无跟读与口语评分。'
     '梵文单元间保持字母依赖：后单元天城体词只使用已教字母与元音符号，'
     '例外词（namaste）标注整体认读。'
@@ -184,6 +210,7 @@ Map<String, String> generateLanguageCourses({bool write = true}) {
       }
     }
     for (final spec in _courseSpecs.where((s) => s.language == language)) {
+      final explainZh = spec.explanationLanguage == 'chinese';
       final units = <Map<String, dynamic>>[];
       for (final u in spec.unitIndexes) {
         final lines = blocks[u].split('\n');
@@ -199,9 +226,9 @@ Map<String, String> generateLanguageCourses({bool write = true}) {
           for (var e = 0; e < 9; e++) {
             final row = selected[e % 4];
             final answer = row[0];
-            final blocks = row[3].split('|');
+            final answerBlocks = row[3].split('|');
             final singleBlock =
-                chinese && e >= 4 && e < 7 && blocks.length == 1;
+                chinese && e >= 4 && e < 7 && answerBlocks.length == 1;
             // 中文零基础第 2 题改为听音辨调：播放汉字读音，选带声调拼音。
             final listening = chinese && u == 0 && e == 1;
             final type = listening
@@ -212,13 +239,21 @@ Map<String, String> generateLanguageCourses({bool write = true}) {
                 ? 'wordBank'
                 : 'translateInput';
             final prompt = listening
-                ? 'Listen and choose the tone you hear'
+                ? (explainZh
+                      ? '听一听，选出你听到的声调'
+                      : 'Listen and choose the tone you hear')
                 : singleBlock
-                ? 'Choose the ${u == 0 ? "tone-marked pinyin" : "simplified Chinese"}: ${row[1]}'
+                ? (explainZh
+                      ? '选择${u == 0 ? "带声调拼音" : "简体汉字"}：${row[1]}'
+                      : 'Choose the ${u == 0 ? "tone-marked pinyin" : "simplified Chinese"}: ${row[1]}')
                 : type == 'translateChoice'
-                ? (chinese ? 'Choose: ${row[1]}' : '选择IAST：${row[1]}')
+                ? (chinese
+                      ? (explainZh ? '选择：${row[1]}' : 'Choose: ${row[1]}')
+                      : '选择IAST：${row[1]}')
                 : (chinese
-                      ? 'Write ${u == 0 ? "tone-marked pinyin" : "simplified Chinese"}: ${row[1]}'
+                      ? (explainZh
+                            ? '写出${u == 0 ? "带声调拼音" : "简体汉字"}：${row[1]}'
+                            : 'Write ${u == 0 ? "tone-marked pinyin" : "simplified Chinese"}: ${row[1]}')
                       : '用IAST表达：${row[1]}');
             final isChoice = type == 'translateChoice' || listening;
             final options = <String>[];
@@ -244,18 +279,26 @@ Map<String, String> generateLanguageCourses({bool write = true}) {
                 options.addAll(candidates.take(rotation));
               }
             }
+            final exerciseId = '${id}e${e + 1}';
             exercises.add({
-              'id': '${id}e${e + 1}',
+              'id': exerciseId,
               'type': type,
               'language': language,
               'prompt': prompt,
               'sentence': answer,
               'answer': answer,
               'options': options,
-              'tokens': type == 'wordBank' ? blocks : [],
+              'tokens': type == 'wordBank'
+                  ? _wordBankTokens(
+                      chinese: chinese,
+                      answerBlocks: answerBlocks,
+                      selected: selected,
+                      exerciseId: exerciseId,
+                    )
+                  : [],
               'tokenSeparator': chinese ? '' : ' ',
-              if (isChoice && !singleBlock && (!chinese || u == 0))
-                'support': row[2],
+              // 零基础中文 / 梵文：非四声干扰选择题保留识读支架，供 TTS 或天城体对照。
+              if ((!chinese || u == 0) && !singleBlock) 'support': row[2],
             });
           }
           final lessonTitle = chinese

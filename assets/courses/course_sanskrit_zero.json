@@ -90,9 +90,13 @@
               "answer": "a",
               "options": [],
               "tokens": [
-                "a"
+                "a",
+                "ī",
+                "i",
+                "ā"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अ"
             },
             {
               "id": "sa_u1l1e6",
@@ -103,9 +107,13 @@
               "answer": "ā",
               "options": [],
               "tokens": [
-                "ā"
+                "ā",
+                "a",
+                "ī",
+                "i"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "आ"
             },
             {
               "id": "sa_u1l1e7",
@@ -116,9 +124,13 @@
               "answer": "i",
               "options": [],
               "tokens": [
-                "i"
+                "i",
+                "ā",
+                "ī",
+                "a"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "इ"
             },
             {
               "id": "sa_u1l1e8",
@@ -129,7 +141,8 @@
               "answer": "ī",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ई"
             },
             {
               "id": "sa_u1l1e9",
@@ -140,7 +153,8 @@
               "answer": "a",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अ"
             }
           ]
         },
@@ -225,9 +239,13 @@
               "answer": "u",
               "options": [],
               "tokens": [
-                "u"
+                "u",
+                "ū",
+                "o",
+                "e"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "उ"
             },
             {
               "id": "sa_u1l2e6",
@@ -238,9 +256,13 @@
               "answer": "ū",
               "options": [],
               "tokens": [
-                "ū"
+                "ū",
+                "o",
+                "u",
+                "e"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ऊ"
             },
             {
               "id": "sa_u1l2e7",
@@ -251,9 +273,13 @@
               "answer": "e",
               "options": [],
               "tokens": [
-                "e"
+                "e",
+                "o",
+                "u",
+                "ū"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ए"
             },
             {
               "id": "sa_u1l2e8",
@@ -264,7 +290,8 @@
               "answer": "o",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ओ"
             },
             {
               "id": "sa_u1l2e9",
@@ -275,7 +302,8 @@
               "answer": "u",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "उ"
             }
           ]
         },
@@ -360,9 +388,13 @@
               "answer": "a",
               "options": [],
               "tokens": [
-                "a"
+                "a",
+                "i",
+                "e",
+                "u"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अ"
             },
             {
               "id": "sa_u1l3e6",
@@ -373,9 +405,13 @@
               "answer": "i",
               "options": [],
               "tokens": [
-                "i"
+                "i",
+                "u",
+                "a",
+                "e"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "इ"
             },
             {
               "id": "sa_u1l3e7",
@@ -386,9 +422,13 @@
               "answer": "u",
               "options": [],
               "tokens": [
-                "u"
+                "u",
+                "a",
+                "i",
+                "e"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "उ"
             },
             {
               "id": "sa_u1l3e8",
@@ -399,7 +439,8 @@
               "answer": "e",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ए"
             },
             {
               "id": "sa_u1l3e9",
@@ -410,7 +451,8 @@
               "answer": "a",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "अ"
             }
           ]
         },
@@ -495,9 +537,13 @@
               "answer": "ā",
               "options": [],
               "tokens": [
-                "ā"
+                "ā",
+                "o",
+                "ī",
+                "ū"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "आ"
             },
             {
               "id": "sa_u1l4e6",
@@ -508,9 +554,13 @@
               "answer": "ī",
               "options": [],
               "tokens": [
-                "ī"
+                "ī",
+                "o",
+                "ā",
+                "ū"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ई"
             },
             {
               "id": "sa_u1l4e7",
@@ -521,9 +571,13 @@
               "answer": "ū",
               "options": [],
               "tokens": [
-                "ū"
+                "ū",
+                "ā",
+                "o",
+                "ī"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ऊ"
             },
             {
               "id": "sa_u1l4e8",
@@ -534,7 +588,8 @@
               "answer": "o",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ओ"
             },
             {
               "id": "sa_u1l4e9",
@@ -545,7 +600,8 @@
               "answer": "ā",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "आ"
             }
           ]
         }
@@ -637,9 +693,13 @@
               "answer": "ka",
               "options": [],
               "tokens": [
-                "ka"
+                "ka",
+                "ki",
+                "kā",
+                "kī"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "क"
             },
             {
               "id": "sa_u2l1e6",
@@ -650,9 +710,13 @@
               "answer": "kā",
               "options": [],
               "tokens": [
-                "kā"
+                "kā",
+                "ki",
+                "kī",
+                "ka"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "का"
             },
             {
               "id": "sa_u2l1e7",
@@ -663,9 +727,13 @@
               "answer": "ki",
               "options": [],
               "tokens": [
-                "ki"
+                "ki",
+                "kī",
+                "kā",
+                "ka"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "कि"
             },
             {
               "id": "sa_u2l1e8",
@@ -676,7 +744,8 @@
               "answer": "kī",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "की"
             },
             {
               "id": "sa_u2l1e9",
@@ -687,7 +756,8 @@
               "answer": "ka",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "क"
             }
           ]
         },
@@ -772,9 +842,13 @@
               "answer": "ma",
               "options": [],
               "tokens": [
-                "ma"
+                "ma",
+                "ṭa",
+                "ta",
+                "na"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "म"
             },
             {
               "id": "sa_u2l2e6",
@@ -785,9 +859,13 @@
               "answer": "na",
               "options": [],
               "tokens": [
-                "na"
+                "na",
+                "ta",
+                "ṭa",
+                "ma"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "न"
             },
             {
               "id": "sa_u2l2e7",
@@ -798,9 +876,13 @@
               "answer": "ta",
               "options": [],
               "tokens": [
-                "ta"
+                "ta",
+                "na",
+                "ma",
+                "ṭa"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त"
             },
             {
               "id": "sa_u2l2e8",
@@ -811,7 +893,8 @@
               "answer": "ṭa",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ट"
             },
             {
               "id": "sa_u2l2e9",
@@ -822,7 +905,8 @@
               "answer": "ma",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "म"
             }
           ]
         },
@@ -907,9 +991,13 @@
               "answer": "ka",
               "options": [],
               "tokens": [
-                "ka"
+                "ka",
+                "ki",
+                "ma",
+                "ta"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "क"
             },
             {
               "id": "sa_u2l3e6",
@@ -920,9 +1008,13 @@
               "answer": "ki",
               "options": [],
               "tokens": [
-                "ki"
+                "ki",
+                "ka",
+                "ma",
+                "ta"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "कि"
             },
             {
               "id": "sa_u2l3e7",
@@ -933,9 +1025,13 @@
               "answer": "ma",
               "options": [],
               "tokens": [
-                "ma"
+                "ma",
+                "ta",
+                "ka",
+                "ki"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "म"
             },
             {
               "id": "sa_u2l3e8",
@@ -946,7 +1042,8 @@
               "answer": "ta",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "त"
             },
             {
               "id": "sa_u2l3e9",
@@ -957,7 +1054,8 @@
               "answer": "ka",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "क"
             }
           ]
         },
@@ -1042,9 +1140,13 @@
               "answer": "kā",
               "options": [],
               "tokens": [
-                "kā"
+                "kā",
+                "kī",
+                "na",
+                "ṭa"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "का"
             },
             {
               "id": "sa_u2l4e6",
@@ -1055,9 +1157,13 @@
               "answer": "kī",
               "options": [],
               "tokens": [
-                "kī"
+                "kī",
+                "kā",
+                "ṭa",
+                "na"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "की"
             },
             {
               "id": "sa_u2l4e7",
@@ -1068,9 +1174,13 @@
               "answer": "na",
               "options": [],
               "tokens": [
-                "na"
+                "na",
+                "kī",
+                "ṭa",
+                "kā"
               ],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "न"
             },
             {
               "id": "sa_u2l4e8",
@@ -1081,7 +1191,8 @@
               "answer": "ṭa",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "ट"
             },
             {
               "id": "sa_u2l4e9",
@@ -1092,7 +1203,8 @@
               "answer": "kā",
               "options": [],
               "tokens": [],
-              "tokenSeparator": " "
+              "tokenSeparator": " ",
+              "support": "का"
             }
           ]
         }
