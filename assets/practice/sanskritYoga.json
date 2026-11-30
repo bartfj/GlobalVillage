@@ -341,7 +341,7 @@
           "sentence": "mudrā",
           "options": [
             "chakra",
-            "sūryanamaskāra",
+            "sūrya namaskāra",
             "mudrā",
             "bandha"
           ],
@@ -375,7 +375,7 @@
             "tāḍāsana",
             "bandha",
             "chakra",
-            "sūryanamaskāra"
+            "sūrya namaskāra"
           ],
           "answer": "bandha",
           "audioId": "bandha",
@@ -405,7 +405,7 @@
           "sentence": "chakra",
           "options": [
             "chakra",
-            "sūryanamaskāra",
+            "sūrya namaskāra",
             "tāḍāsana",
             "vṛkṣāsana"
           ],
@@ -434,22 +434,22 @@
           "id": "syg27",
           "type": "translateChoice",
           "prompt": "选择 IAST：拜日式",
-          "sentence": "sūryanamaskāra",
+          "sentence": "sūrya namaskāra",
           "options": [
             "tāḍāsana",
             "vṛkṣāsana",
             "vīrabhadrāsana",
-            "sūryanamaskāra"
+            "sūrya namaskāra"
           ],
-          "answer": "sūryanamaskāra",
+          "answer": "sūrya namaskāra",
           "audioId": "suryanamaskara",
-          "support": "सूर्यनमस्कार",
+          "support": "सूर्य नमस्कार",
           "language": "sanskrit"
         },
         {
           "id": "syg28",
           "type": "translateChoice",
-          "prompt": "“sūryanamaskāra” 是什么意思？",
+          "prompt": "“sūrya namaskāra” 是什么意思？",
           "sentence": "拜日式",
           "options": [
             "树式",
@@ -459,7 +459,7 @@
           ],
           "answer": "拜日式",
           "audioId": "suryanamaskara",
-          "support": "सूर्यनमस्कार",
+          "support": "सूर्य नमस्कार",
           "language": "sanskrit"
         },
         {
@@ -659,7 +659,7 @@
     {
       "id": "syg-asanas",
       "title": "站姿与地面式",
-      "subtitle": "sūryanamaskāra…matsyāsana",
+      "subtitle": "sūrya namaskāra…matsyāsana",
       "exercises": [
         {
           "id": "syg41",
@@ -798,7 +798,7 @@
             "sukhāsana",
             "vajrāsana",
             "uttānāsana",
-            "setubandha"
+            "setu bandha"
           ],
           "answer": "sukhāsana",
           "audioId": "sukhasana",
@@ -828,7 +828,7 @@
           "sentence": "vajrāsana",
           "options": [
             "uttānāsana",
-            "setubandha",
+            "setu bandha",
             "halāsana",
             "vajrāsana"
           ],
@@ -862,7 +862,7 @@
             "halāsana",
             "vīrāsana",
             "uttānāsana",
-            "setubandha"
+            "setu bandha"
           ],
           "answer": "uttānāsana",
           "audioId": "uttanasana",
@@ -889,22 +889,22 @@
           "id": "syg55",
           "type": "translateChoice",
           "prompt": "选择 IAST：桥式",
-          "sentence": "setubandha",
+          "sentence": "setu bandha",
           "options": [
             "prāṇa",
-            "setubandha",
+            "setu bandha",
             "halāsana",
             "vīrāsana"
           ],
-          "answer": "setubandha",
+          "answer": "setu bandha",
           "audioId": "setubandha",
-          "support": "सेतुबन्ध",
+          "support": "सेतु बन्ध",
           "language": "sanskrit"
         },
         {
           "id": "syg56",
           "type": "translateChoice",
-          "prompt": "“setubandha” 是什么意思？",
+          "prompt": "“setu bandha” 是什么意思？",
           "sentence": "桥式",
           "options": [
             "桥式",
@@ -914,7 +914,7 @@
           ],
           "answer": "桥式",
           "audioId": "setubandha",
-          "support": "सेतुबन्ध",
+          "support": "सेतु बन्ध",
           "language": "sanskrit"
         },
         {
@@ -1319,22 +1319,22 @@
           "id": "syg81",
           "type": "translateChoice",
           "prompt": "选择 IAST：下犬式",
-          "sentence": "adhomukhaśvānāsana",
+          "sentence": "adho mukha śvānāsana",
           "options": [
-            "adhomukhaśvānāsana",
-            "ūrdhvamukhaśvānāsana",
+            "adho mukha śvānāsana",
+            "ūrdhva mukha śvānāsana",
             "utkaṭāsana",
             "daṇḍāsana"
           ],
-          "answer": "adhomukhaśvānāsana",
+          "answer": "adho mukha śvānāsana",
           "audioId": "adhomukhashvanasana",
-          "support": "अधोमुखश्वानासन",
+          "support": "अधो मुख श्वानासन",
           "language": "sanskrit"
         },
         {
           "id": "syg82",
           "type": "translateChoice",
-          "prompt": "“adhomukhaśvānāsana” 是什么意思？",
+          "prompt": "“adho mukha śvānāsana” 是什么意思？",
           "sentence": "下犬式",
           "options": [
             "上犬式",
@@ -1344,29 +1344,29 @@
           ],
           "answer": "下犬式",
           "audioId": "adhomukhashvanasana",
-          "support": "अधोमुखश्वानासन",
+          "support": "अधो मुख श्वानासन",
           "language": "sanskrit"
         },
         {
           "id": "syg83",
           "type": "translateChoice",
           "prompt": "选择 IAST：上犬式",
-          "sentence": "ūrdhvamukhaśvānāsana",
+          "sentence": "ūrdhva mukha śvānāsana",
           "options": [
             "utkaṭāsana",
             "daṇḍāsana",
             "nāvāsana",
-            "ūrdhvamukhaśvānāsana"
+            "ūrdhva mukha śvānāsana"
           ],
-          "answer": "ūrdhvamukhaśvānāsana",
+          "answer": "ūrdhva mukha śvānāsana",
           "audioId": "urdhvamukhashvanasana",
-          "support": "ऊर्ध्वमुखश्वानासन",
+          "support": "ऊर्ध्व मुख श्वानासन",
           "language": "sanskrit"
         },
         {
           "id": "syg84",
           "type": "translateChoice",
-          "prompt": "“ūrdhvamukhaśvānāsana” 是什么意思？",
+          "prompt": "“ūrdhva mukha śvānāsana” 是什么意思？",
           "sentence": "上犬式",
           "options": [
             "手杖式",
@@ -1376,7 +1376,7 @@
           ],
           "answer": "上犬式",
           "audioId": "urdhvamukhashvanasana",
-          "support": "ऊर्ध्वमुखश्वानासन",
+          "support": "ऊर्ध्व मुख श्वानासन",
           "language": "sanskrit"
         },
         {
@@ -1417,7 +1417,7 @@
           "prompt": "选择 IAST：手杖式",
           "sentence": "daṇḍāsana",
           "options": [
-            "ardhacandrāsana",
+            "ardha candrāsana",
             "daṇḍāsana",
             "nāvāsana",
             "garuḍāsana"
@@ -1451,8 +1451,8 @@
           "options": [
             "nāvāsana",
             "garuḍāsana",
-            "ardhacandrāsana",
-            "utthitapārśvakoṇāsana"
+            "ardha candrāsana",
+            "utthita pārśvakoṇāsana"
           ],
           "answer": "nāvāsana",
           "audioId": "navasana",
@@ -1481,9 +1481,9 @@
           "prompt": "选择 IAST：鹰式",
           "sentence": "garuḍāsana",
           "options": [
-            "ardhacandrāsana",
-            "utthitapārśvakoṇāsana",
-            "adhomukhaśvānāsana",
+            "ardha candrāsana",
+            "utthita pārśvakoṇāsana",
+            "adho mukha śvānāsana",
             "garuḍāsana"
           ],
           "answer": "garuḍāsana",
@@ -1511,22 +1511,22 @@
           "id": "syg93",
           "type": "translateChoice",
           "prompt": "选择 IAST：半月式",
-          "sentence": "ardhacandrāsana",
+          "sentence": "ardha candrāsana",
           "options": [
-            "adhomukhaśvānāsana",
-            "ūrdhvamukhaśvānāsana",
-            "ardhacandrāsana",
-            "utthitapārśvakoṇāsana"
+            "adho mukha śvānāsana",
+            "ūrdhva mukha śvānāsana",
+            "ardha candrāsana",
+            "utthita pārśvakoṇāsana"
           ],
-          "answer": "ardhacandrāsana",
+          "answer": "ardha candrāsana",
           "audioId": "ardhachandrasana",
-          "support": "अर्धचन्द्रासन",
+          "support": "अर्ध चन्द्रासन",
           "language": "sanskrit"
         },
         {
           "id": "syg94",
           "type": "translateChoice",
-          "prompt": "“ardhacandrāsana” 是什么意思？",
+          "prompt": "“ardha candrāsana” 是什么意思？",
           "sentence": "半月式",
           "options": [
             "上犬式",
@@ -1536,29 +1536,29 @@
           ],
           "answer": "半月式",
           "audioId": "ardhachandrasana",
-          "support": "अर्धचन्द्रासन",
+          "support": "अर्ध चन्द्रासन",
           "language": "sanskrit"
         },
         {
           "id": "syg95",
           "type": "translateChoice",
           "prompt": "选择 IAST：伸展侧角式",
-          "sentence": "utthitapārśvakoṇāsana",
+          "sentence": "utthita pārśvakoṇāsana",
           "options": [
             "utkaṭāsana",
-            "utthitapārśvakoṇāsana",
-            "adhomukhaśvānāsana",
-            "ūrdhvamukhaśvānāsana"
+            "utthita pārśvakoṇāsana",
+            "adho mukha śvānāsana",
+            "ūrdhva mukha śvānāsana"
           ],
-          "answer": "utthitapārśvakoṇāsana",
+          "answer": "utthita pārśvakoṇāsana",
           "audioId": "utthitaparshvakonasana",
-          "support": "उत्थितपार्श्वकोणासन",
+          "support": "उत्थित पार्श्वकोणासन",
           "language": "sanskrit"
         },
         {
           "id": "syg96",
           "type": "translateChoice",
-          "prompt": "“utthitapārśvakoṇāsana” 是什么意思？",
+          "prompt": "“utthita pārśvakoṇāsana” 是什么意思？",
           "sentence": "伸展侧角式",
           "options": [
             "伸展侧角式",
@@ -1568,7 +1568,7 @@
           ],
           "answer": "伸展侧角式",
           "audioId": "utthitaparshvakonasana",
-          "support": "उत्थितपार्श्वकोणासन",
+          "support": "उत्थित पार्श्वकोणासन",
           "language": "sanskrit"
         }
       ]

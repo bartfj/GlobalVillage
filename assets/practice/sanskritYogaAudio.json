@@ -101,8 +101,8 @@
     },
     {
       "id": "suryanamaskara",
-      "devanagari": "सूर्यनमस्कार",
-      "iast": "sūryanamaskāra",
+      "devanagari": "सूर्य नमस्कार",
+      "iast": "sūrya namaskāra",
       "sha256": "737987bb364e9393fd9259bd04b53705ebbb8955961a7315601b3df619fb0787",
       "byteLength": 12672
     },
@@ -199,8 +199,8 @@
     },
     {
       "id": "setubandha",
-      "devanagari": "सेतुबन्ध",
-      "iast": "setubandha",
+      "devanagari": "सेतु बन्ध",
+      "iast": "setu bandha",
       "sha256": "f9b8167290df588136eaa48be3c42532f9953c88a8a2b11ea47fe8909c52ce94",
       "byteLength": 6059
     },
@@ -290,15 +290,15 @@
     },
     {
       "id": "adhomukhashvanasana",
-      "devanagari": "अधोमुखश्वानासन",
-      "iast": "adhomukhaśvānāsana",
+      "devanagari": "अधो मुख श्वानासन",
+      "iast": "adho mukha śvānāsana",
       "sha256": "bdae90a84437199572b52891f98f81a4c2d64a6933f85de28f7df7d53f59bd35",
       "byteLength": 14400
     },
     {
       "id": "urdhvamukhashvanasana",
-      "devanagari": "ऊर्ध्वमुखश्वानासन",
-      "iast": "ūrdhvamukhaśvānāsana",
+      "devanagari": "ऊर्ध्व मुख श्वानासन",
+      "iast": "ūrdhva mukha śvānāsana",
       "sha256": "243bba576b06200b97b40589ef3b524573e6b582ad2d847161369df2df57ac68",
       "byteLength": 14784
     },
@@ -332,15 +332,15 @@
     },
     {
       "id": "ardhachandrasana",
-      "devanagari": "अर्धचन्द्रासन",
-      "iast": "ardhacandrāsana",
+      "devanagari": "अर्ध चन्द्रासन",
+      "iast": "ardha candrāsana",
       "sha256": "70569258b338551e908071e9b70012b0bd7df81d03b7c941b210ee283892b654",
       "byteLength": 12864
     },
     {
       "id": "utthitaparshvakonasana",
-      "devanagari": "उत्थितपार्श्वकोणासन",
-      "iast": "utthitapārśvakoṇāsana",
+      "devanagari": "उत्थित पार्श्वकोणासन",
+      "iast": "utthita pārśvakoṇāsana",
       "sha256": "76308ff32deecdcd0badab14c5834b10592cfbf2a5576906591d11b74f5c8e8b",
       "byteLength": 16128
     },

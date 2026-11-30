@@ -407,7 +407,7 @@ const _saYogaTerms = <_YogaTerm>[
   ('मुद्रा', 'mudrā', '手印', 'mudra'),
   ('बन्ध', 'bandha', '收束法', 'bandha'),
   ('चक्र', 'chakra', '脉轮', 'chakra'),
-  ('सूर्यनमस्कार', 'sūryanamaskāra', '拜日式', 'suryanamaskara'),
+  ('सूर्य नमस्कार', 'sūrya namaskāra', '拜日式', 'suryanamaskara'),
   ('ताडासन', 'tāḍāsana', '山式', 'tadasana'),
   ('वृक्षासन', 'vṛkṣāsana', '树式', 'vrikshasana'),
   ('वीरभद्रासन', 'vīrabhadrāsana', '战士式', 'virabhadrasana'),
@@ -421,7 +421,7 @@ const _saYogaTerms = <_YogaTerm>[
   ('सुखासन', 'sukhāsana', '简易坐', 'sukhasana'),
   ('वज्रासन', 'vajrāsana', '金刚坐', 'vajrasana'),
   ('उत्तानासन', 'uttānāsana', '站立前屈', 'uttanasana'),
-  ('सेतुबन्ध', 'setubandha', '桥式', 'setubandha'),
+  ('सेतु बन्ध', 'setu bandha', '桥式', 'setubandha'),
   ('हलासन', 'halāsana', '犁式', 'halasana'),
   ('वीरासन', 'vīrāsana', '英雄坐', 'virasana'),
   ('प्राण', 'prāṇa', '生命力', 'prana'),
@@ -436,17 +436,24 @@ const _saYogaTerms = <_YogaTerm>[
   ('नमस्कार', 'namaskāra', '礼敬', 'namaskara'),
 ];
 
+/// 多词体式按《瑜伽之光》分写。修饰词单独成词；已连音的部分仍连写
+/// （如 śvānāsana、candrāsana、pārśvakoṇāsana）。音频 id 保持连写。
 const _saYogaMoreAsanas = <_YogaTerm>[
-  ('अधोमुखश्वानासन', 'adhomukhaśvānāsana', '下犬式', 'adhomukhashvanasana'),
-  ('ऊर्ध्वमुखश्वानासन', 'ūrdhvamukhaśvānāsana', '上犬式', 'urdhvamukhashvanasana'),
+  ('अधो मुख श्वानासन', 'adho mukha śvānāsana', '下犬式', 'adhomukhashvanasana'),
+  (
+    'ऊर्ध्व मुख श्वानासन',
+    'ūrdhva mukha śvānāsana',
+    '上犬式',
+    'urdhvamukhashvanasana',
+  ),
   ('उत्कटासन', 'utkaṭāsana', '幻椅式', 'utkatasana'),
   ('दण्डासन', 'daṇḍāsana', '手杖式', 'dandasana'),
   ('नावासन', 'nāvāsana', '船式', 'navasana'),
   ('गरुडासन', 'garuḍāsana', '鹰式', 'garudasana'),
-  ('अर्धचन्द्रासन', 'ardhacandrāsana', '半月式', 'ardhachandrasana'),
+  ('अर्ध चन्द्रासन', 'ardha candrāsana', '半月式', 'ardhachandrasana'),
   (
-    'उत्थितपार्श्वकोणासन',
-    'utthitapārśvakoṇāsana',
+    'उत्थित पार्श्वकोणासन',
+    'utthita pārśvakoṇāsana',
     '伸展侧角式',
     'utthitaparshvakonasana',
   ),
@@ -750,7 +757,7 @@ List<Map<String, dynamic>> _sanskritYogaChapters() {
     _chapterPayload(
       'syg-asanas',
       '站姿与地面式',
-      'sūryanamaskāra…matsyāsana',
+      'sūrya namaskāra…matsyāsana',
       all.sublist(40, 60),
     ),
     _chapterPayload(
