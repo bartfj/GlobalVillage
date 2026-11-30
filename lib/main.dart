@@ -115,6 +115,7 @@ class _EnglishVillageAppState extends ConsumerState<EnglishVillageApp>
     if (!Hive.isBoxOpen(DiagnosticLog.boxName)) return;
     try {
       await ref.read(diagnosticUploaderProvider).flush();
+      ref.read(pendingFeedbackTickProvider.notifier).state++;
     } catch (error, stack) {
       recordDiagnosticError('diagnostic_upload', error, stack);
     }

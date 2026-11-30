@@ -29,6 +29,8 @@ const diagnosticMaxScreenshotBytes = 512 * 1024;
 typedef PendingDiagnosticReport = ({
   Map<String, dynamic> report,
   String? screenshotBaseUrl,
+  String? lastError,
+  DateTime? lastAttemptAt,
 });
 
 const diagnosticContextKeys = {
@@ -259,6 +261,7 @@ class DiagnosticLog {
     required String kind,
     required String message,
     StackTrace? stack,
+    bool queued = false,
   }) async {
     try {
       final safeMessage = truncateUtf8(
@@ -276,7 +279,8 @@ class DiagnosticLog {
         'level': level,
         'kind': kind,
         'message': safeMessage,
-        'queued': false,
+        // 上传失败自检事件默认 queued，避免 flush 时再打成新报告。
+        'queued': queued,
         if (safeStack != null && safeStack.isNotEmpty) 'stack': safeStack,
       };
       await _writeInOrder(() async {
@@ -309,31 +313,45 @@ class DiagnosticLog {
     for (final item in pendingReports) item.report,
   ];
 
+  int get pendingCount => pendingReports.length;
+
   /// 逐条读取图片，仅在发送前将该附件从 Hive 读出。
   Iterable<PendingDiagnosticReport> get pendingReports sync* {
     final screenshotKeys = box.keys
         .whereType<String>()
         .where((key) => key.startsWith(_pendingScreenshotPrefix))
         .toList();
-    for (final report in _readList(_pendingKey)) {
-      yield (report: report, screenshotBaseUrl: null);
+    for (final entry in _readList(_pendingKey)) {
+      yield _pendingFromTextEntry(entry);
     }
     for (final key in screenshotKeys) {
       final stored = box.get(key);
       if (stored == null) continue;
       try {
         final entry = jsonDecode(stored);
-        if (entry is! Map<String, dynamic>) continue;
-        final report = entry['report'];
-        final baseUrl = entry['screenshotBaseUrl'];
-        if (report is Map<String, dynamic>) {
+        if (entry is! Map) continue;
+        final map = Map<String, dynamic>.from(entry);
+        final report = map['report'];
+        final baseUrl = map['screenshotBaseUrl'];
+        if (report is Map) {
           yield (
-            report: report,
+            report: Map<String, dynamic>.from(report),
             screenshotBaseUrl: baseUrl is String ? baseUrl : null,
+            lastError: map['lastError'] is String
+                ? map['lastError'] as String
+                : null,
+            lastAttemptAt: _parseAttemptAt(map['lastAttemptAt']),
           );
-        } else if (entry.containsKey('screenshot')) {
+        } else if (map.containsKey('screenshot')) {
           // 早期没有来源地址的待发记录保留在本机。
-          yield (report: entry, screenshotBaseUrl: null);
+          yield (
+            report: map,
+            screenshotBaseUrl: null,
+            lastError: map['lastError'] is String
+                ? map['lastError'] as String
+                : null,
+            lastAttemptAt: _parseAttemptAt(map['lastAttemptAt']),
+          );
         }
       } on FormatException {
         // 损坏的本地记录不应阻塞其他报告。
@@ -341,12 +359,39 @@ class DiagnosticLog {
     }
   }
 
+  PendingDiagnosticReport _pendingFromTextEntry(Map<String, dynamic> entry) {
+    final nested = entry['report'];
+    if (nested is Map && nested['reportId'] is String) {
+      return (
+        report: Map<String, dynamic>.from(nested),
+        screenshotBaseUrl: null,
+        lastError: entry['lastError'] is String
+            ? entry['lastError'] as String
+            : null,
+        lastAttemptAt: _parseAttemptAt(entry['lastAttemptAt']),
+      );
+    }
+    return (
+      report: entry,
+      screenshotBaseUrl: null,
+      lastError: null,
+      lastAttemptAt: null,
+    );
+  }
+
+  DateTime? _parseAttemptAt(Object? raw) {
+    if (raw is! String || raw.isEmpty) return null;
+    return DateTime.tryParse(raw)?.toUtc();
+  }
+
   String _screenshotKey(String reportId) =>
       '$_pendingScreenshotPrefix$reportId';
 
   bool isPending(String reportId) =>
       box.containsKey(_screenshotKey(reportId)) ||
-      _readList(_pendingKey).any((report) => report['reportId'] == reportId);
+      _readList(_pendingKey).any(
+        (entry) => _pendingFromTextEntry(entry).report['reportId'] == reportId,
+      );
 
   /// 把还没装进报告的事件打成一条无说明报告。没有新事件时不产生报告。
   Future<void> enqueueUnsent({required String installId, String? accountId}) =>
@@ -398,9 +443,62 @@ class DiagnosticLog {
       return;
     }
     final list = _readList(_pendingKey);
-    list.removeWhere((report) => report['reportId'] == reportId);
+    list.removeWhere((entry) {
+      final report = _pendingFromTextEntry(entry).report;
+      return report['reportId'] == reportId;
+    });
     await box.put(_pendingKey, jsonEncode(list));
   });
+
+  /// 用户主动丢弃未送达条目（不上传）。
+  Future<void> discardPending(String reportId) => markSent(reportId);
+
+  Future<void> discardAllPending() => _writeInOrder(() async {
+    for (final key in box.keys.whereType<String>().where(
+      (key) => key.startsWith(_pendingScreenshotPrefix),
+    )) {
+      await box.delete(key);
+    }
+    await box.put(_pendingKey, jsonEncode(const []));
+  });
+
+  /// 记录一次发送失败原因，供排查与界面提示。
+  Future<void> recordAttempt(String reportId, String error) =>
+      _writeInOrder(() async {
+        final at = clock().toUtc().toIso8601String();
+        final safeError = truncateUtf8(
+          redactDiagnosticText(error),
+          diagnosticMessageBytes,
+        );
+        final key = _screenshotKey(reportId);
+        if (box.containsKey(key)) {
+          final raw = box.get(key);
+          if (raw == null) return;
+          try {
+            final decoded = jsonDecode(raw);
+            if (decoded is! Map) return;
+            final entry = Map<String, dynamic>.from(decoded);
+            entry['lastError'] = safeError;
+            entry['lastAttemptAt'] = at;
+            await box.put(key, jsonEncode(entry));
+          } on FormatException {
+            // 损坏记录跳过。
+          }
+          return;
+        }
+        final list = _readList(_pendingKey);
+        for (var i = 0; i < list.length; i++) {
+          final current = _pendingFromTextEntry(list[i]);
+          if (current.report['reportId'] != reportId) continue;
+          list[i] = {
+            'report': current.report,
+            'lastError': safeError,
+            'lastAttemptAt': at,
+          };
+          await box.put(_pendingKey, jsonEncode(list));
+          return;
+        }
+      });
 
   Future<T> _writeInOrder<T>(Future<T> Function() write) {
     final result = _writes.then((_) => write());
@@ -459,7 +557,12 @@ class DiagnosticLog {
         // 报告已存盘，后续可以重新打包这部分事件。
       }
     }
-    return (report: report, screenshotBaseUrl: screenshotBaseUrl);
+    return (
+      report: report,
+      screenshotBaseUrl: screenshotBaseUrl,
+      lastError: null,
+      lastAttemptAt: null,
+    );
   }
 
   Map<String, dynamic> _publicEvent(Map<String, dynamic> event) => {

@@ -1,11 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:english_village/app/auth_controller.dart';
 import 'package:english_village/core/services/diagnostic_log.dart';
+import 'package:english_village/core/services/diagnostic_uploader.dart';
 import 'package:english_village/data/models/course.dart';
 import 'package:english_village/data/models/learning_language.dart';
-import 'package:english_village/core/services/diagnostic_uploader.dart';
 import 'package:english_village/data/sources/report_api.dart';
 import 'package:english_village/data/sources/settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -223,5 +224,89 @@ void main() {
     final context = log.pending.single['context'] as Map<String, dynamic>;
     expect(context['lesson'], '普通话入门');
     expect(context['route'], '/');
+  });
+
+  test('上传失败写入 report_upload 诊断并记录 lastError，可丢弃待发送', () async {
+    var tick = DateTime.utc(2026, 11, 29, 4);
+    final timed = DiagnosticLog(
+      box: Hive.box<String>(DiagnosticLog.boxName),
+      clock: () => tick,
+      os: 'android',
+      osVersion: '14',
+    );
+    final api = ReportApi(
+      baseUrl: 'http://localhost:8787/v1',
+      client: MockClient(
+        (_) async => http.Response('offline', 503),
+      ),
+    );
+    final uploader = DiagnosticUploader(
+      log: timed,
+      api: api,
+      settings: SettingsStore(),
+      readAuth: () => const AuthState(
+        userKey: 'online:account-1',
+        accessToken: 'secret-token',
+      ),
+    );
+
+    expect(await uploader.submitNote('听不到'), isFalse);
+    final pending = timed.pendingReports.single;
+    expect(pending.lastError, 'http_503');
+    expect(pending.lastAttemptAt, tick.toUtc());
+    expect(
+      timed.events.where((e) => e['kind'] == 'report_upload'),
+      isNotEmpty,
+    );
+    expect(
+      timed.events.last['message'],
+      contains('reason=http_503'),
+    );
+    expect(
+      timed.events.last['message'],
+      contains('reportId=${pending.report['reportId']}'),
+    );
+
+    final result = await uploader.flushPending();
+    expect(result.sent, 0);
+    expect(result.remaining, 1);
+    expect(result.lastError, 'http_503');
+
+    await timed.discardPending(pending.report['reportId'] as String);
+    expect(timed.pendingReports, isEmpty);
+    expect(await uploader.flushPending(), FeedbackFlushResult.empty);
+  });
+
+  test('截图待发送在账号不匹配时记 auth_mismatch', () async {
+    final screenshot = Uint8List.fromList([0xff, 0xd8, 0xff, 0xd9]);
+    final api = ReportApi(
+      baseUrl: 'http://localhost:8787/v1',
+      client: MockClient((_) async => http.Response('offline', 503)),
+    );
+    var auth = const AuthState(userKey: 'online:account-a', accessToken: 'a');
+    final uploader = DiagnosticUploader(
+      log: log,
+      api: api,
+      settings: SettingsStore(),
+      readAuth: () => auth,
+    );
+
+    expect(
+      await uploader.submitFeedback(note: '', screenshot: screenshot),
+      isFalse,
+    );
+    expect(log.pendingReports.single.lastError, 'http_503');
+
+    auth = const AuthState(userKey: 'online:account-b', accessToken: 'b');
+    expect(await uploader.flushPending(), isNot(FeedbackFlushResult.empty));
+    expect(log.pendingReports.single.lastError, 'auth_mismatch');
+    expect(
+      log.events.where(
+        (e) =>
+            e['kind'] == 'report_upload' &&
+            (e['message'] as String).contains('auth_mismatch'),
+      ),
+      isNotEmpty,
+    );
   });
 }

@@ -5,6 +5,33 @@ import '../../data/sources/report_api.dart';
 import '../../data/sources/settings_store.dart';
 import 'diagnostic_log.dart';
 
+/// 一次补发结果：已送达条数、仍待发送条数、最近失败原因码。
+class FeedbackFlushResult {
+  const FeedbackFlushResult({
+    required this.sent,
+    required this.remaining,
+    this.lastError,
+  });
+
+  static const empty = FeedbackFlushResult(sent: 0, remaining: 0);
+
+  final int sent;
+  final int remaining;
+  final String? lastError;
+
+  bool get allSent => remaining == 0;
+
+  @override
+  bool operator ==(Object other) =>
+      other is FeedbackFlushResult &&
+      sent == other.sent &&
+      remaining == other.remaining &&
+      lastError == other.lastError;
+
+  @override
+  int get hashCode => Object.hash(sent, remaining, lastError);
+}
+
 /// 把本地未发送的诊断报告上传到现有服务端。失败时保留队列。
 class DiagnosticUploader {
   DiagnosticUploader({
@@ -25,17 +52,45 @@ class DiagnosticUploader {
 
   /// 打包尚未入队的事件并发送全部待发送报告。全部成功返回 true。
   Future<bool> flush() async {
+    final result = await flushPending();
+    return result.allSent;
+  }
+
+  /// 与 [flush] 相同，但返回送达统计与最近失败原因。
+  Future<FeedbackFlushResult> flushPending() async {
     final accountId = _accountId(_readAuth());
     await _log.enqueueUnsent(
       installId: await _settings.ensureInstallId(),
       accountId: accountId,
     );
-    var allSent = true;
-    for (final report in _log.pendingReports) {
-      if (!await _sendReport(report)) allSent = false;
+    var sent = 0;
+    String? lastError;
+    for (final report in _log.pendingReports.toList()) {
+      final id = report.report['reportId'];
+      if (await _sendReport(report)) {
+        sent++;
+        continue;
+      }
+      if (id is String) {
+        for (final pending in _log.pendingReports) {
+          if (pending.report['reportId'] == id) {
+            lastError = pending.lastError;
+            break;
+          }
+        }
+      }
+      lastError ??= report.lastError;
     }
-    return allSent;
+    return FeedbackFlushResult(
+      sent: sent,
+      remaining: _log.pendingCount,
+      lastError: lastError,
+    );
   }
+
+  int get pendingCount => _log.pendingCount;
+
+  Future<void> discardAllPending() => _log.discardAllPending();
 
   Future<bool> submitNote(String note) => submitFeedback(note: note);
 
@@ -83,16 +138,21 @@ class DiagnosticUploader {
       screenshotBaseUrl = item.screenshotBaseUrl;
       if (screenshotBaseUrl == null ||
           screenshotBaseUrl != _api.screenshotBaseUrl) {
+        await _fail(id, 'base_url_mismatch');
         return false;
       }
       final context = report['context'];
-      if (context is! Map<String, dynamic>) return false;
+      if (context is! Map<String, dynamic>) {
+        await _fail(id, 'invalid_context');
+        return false;
+      }
       final originalAccount = context['accountId'];
       if (originalAccount == null) {
         token = null;
       } else if (_accountId(auth) != originalAccount ||
           token == null ||
           token.isEmpty) {
+        await _fail(id, 'auth_mismatch');
         return false;
       }
     }
@@ -104,9 +164,32 @@ class DiagnosticUploader {
       );
       await _log.markSent(id);
       return true;
-    } catch (_) {
+    } catch (error) {
+      await _fail(id, _failureCode(error));
       return false;
     }
+  }
+
+  Future<void> _fail(String id, String code) async {
+    await _log.record(
+      level: 'error',
+      kind: 'report_upload',
+      message: 'reportId=$id reason=$code',
+      queued: true,
+    );
+    await _log.recordAttempt(id, code);
+  }
+
+  String _failureCode(Object error) {
+    if (error is ReportSubmitException) {
+      final message = error.message;
+      if (message.contains('网络')) return 'network';
+      final status = RegExp(r'上报失败 \((\d+)\)').firstMatch(message);
+      if (status != null) return 'http_${status.group(1)}';
+      if (message.contains('截图')) return 'screenshot_ack';
+      return 'ack';
+    }
+    return 'error';
   }
 
   String? _accountId(AuthState auth) {

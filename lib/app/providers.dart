@@ -110,6 +110,9 @@ final diagnosticUploaderProvider = Provider<DiagnosticUploader>((ref) {
   );
 });
 
+/// 待发送反馈条数变化时递增，驱动侧栏副标题刷新。
+final pendingFeedbackTickProvider = StateProvider<int>((ref) => 0);
+
 /// 同步过程（抽屉展示当前步骤和已等待时间）
 final syncActivityProvider = StateProvider<SyncActivity>(
   (ref) => const SyncActivity(),

@@ -294,6 +294,15 @@ class MainMenuDrawer extends ConsumerWidget {
                     icon: Icons.feedback_outlined,
                     color: AppColors.textSecondary,
                     title: s.feedbackRow,
+                    subtitle: () {
+                      ref.watch(pendingFeedbackTickProvider);
+                      final pending = ref
+                          .read(diagnosticUploaderProvider)
+                          .pendingCount;
+                      return pending > 0
+                          ? s.feedbackPendingCount(pending)
+                          : null;
+                    }(),
                     onTap: onFeedback,
                   ),
                   _MenuRow(

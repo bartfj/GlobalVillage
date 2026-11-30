@@ -18,6 +18,9 @@ class _Uploader implements DiagnosticUploader {
   Completer<bool>? pending;
   String? note;
   Uint8List? screenshot;
+  int flushCalls = 0;
+  FeedbackFlushResult flushResult = FeedbackFlushResult.empty;
+  int discardCalls = 0;
 
   @override
   Future<bool> submitFeedback({
@@ -36,7 +39,21 @@ class _Uploader implements DiagnosticUploader {
   Future<bool> submitNote(String note) => submitFeedback(note: note);
 
   @override
-  Future<bool> flush() async => true;
+  int get pendingCount => 0;
+
+  @override
+  Future<void> discardAllPending() async {
+    discardCalls++;
+  }
+
+  @override
+  Future<bool> flush() async => (await flushPending()).allSent;
+
+  @override
+  Future<FeedbackFlushResult> flushPending() async {
+    flushCalls++;
+    return flushResult;
+  }
 }
 
 void main() {
@@ -118,6 +135,14 @@ void main() {
     expect(uploader.note, '题目显示不完整');
     expect(find.text('反馈未确认送达'), findsOneWidget);
     expect(find.text('已保存在手机上，下次打开或返回应用时会重试'), findsOneWidget);
+    expect(find.text('重试'), findsOneWidget);
+    expect(find.text('丢弃待发送'), findsOneWidget);
+
+    uploader.flushResult = const FeedbackFlushResult(sent: 1, remaining: 0);
+    await tester.tap(find.text('重试'));
+    await tester.pumpAndSettle();
+    expect(uploader.flushCalls, 1);
+    expect(find.text('反馈提交成功'), findsOneWidget);
   });
 
   testWidgets('screenshot alone can be retried after a local save failure', (

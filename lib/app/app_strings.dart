@@ -276,6 +276,40 @@ class S {
   String get feedbackQueued => isEn
       ? 'Saved on this device. Sending will be retried when you open or return to the app.'
       : '已保存在手机上，下次打开或返回应用时会重试';
+  String get feedbackRetry => isEn ? 'Retry' : '重试';
+  String get feedbackDiscardPending =>
+      isEn ? 'Discard pending' : '丢弃待发送';
+  String feedbackPendingCount(int count) => isEn
+      ? '$count waiting to send'
+      : '$count 条待发送';
+  String get feedbackPendingBanner => isEn
+      ? 'Some feedback is still waiting to send on this device.'
+      : '本机还有未送达的反馈。';
+  String feedbackFlushRemaining(int count, String? reason) {
+    final base = isEn
+        ? '$count still waiting to send'
+        : '仍有 $count 条未送达';
+    if (reason == null || reason.isEmpty) return base;
+    return isEn ? '$base ($reason)' : '$base（$reason）';
+  }
+  String feedbackFailureHint(String? reason) {
+    switch (reason) {
+      case 'auth_mismatch':
+        return isEn
+            ? 'Screenshot feedback is tied to another account. Sign in to that account, or discard it.'
+            : '截图反馈绑定了其他账号。请切换回原账号，或丢弃待发送。';
+      case 'base_url_mismatch':
+        return isEn
+            ? 'Screenshot feedback is tied to another server. Switch back, or discard it.'
+            : '截图反馈绑定了其他服务地址。请改回原地址，或丢弃待发送。';
+      case 'network':
+        return isEn
+            ? 'Network error. Check the connection and retry.'
+            : '网络异常，请检查连接后重试。';
+      default:
+        return feedbackQueued;
+    }
+  }
 
   // ---- 语言与课程选择 ----
   String get chooseLanguageTitle => isEn ? 'Learning language' : '学习语言';
