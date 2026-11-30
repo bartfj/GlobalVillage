@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
+import '../../../core/services/tts_service.dart';
 import '../../../data/models/course.dart';
 import '../../../data/models/learning_language.dart';
 
@@ -135,10 +136,22 @@ class _LanguageExerciseWidgetState
     );
   }
 
+  Future<void> _playPronunciation() async {
+    final ok = await ref.read(ttsServiceProvider).speakExercise(widget.exercise);
+    if (!mounted || ok) return;
+    final s = ref.read(stringsProvider);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(s.audioPlaybackFailed(widget.exercise.language)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = ref.watch(stringsProvider);
     final ex = widget.exercise;
+    final canPlay = TtsService.speakableText(ex) != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -152,6 +165,12 @@ class _LanguageExerciseWidgetState
               ),
             ),
             if (widget.promptAction != null) widget.promptAction!,
+            if (canPlay)
+              IconButton(
+                onPressed: _playPronunciation,
+                tooltip: s.playPronunciation,
+                icon: const Icon(Icons.volume_up_rounded),
+              ),
           ],
         ),
         const SizedBox(height: 16),
