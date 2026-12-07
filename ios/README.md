@@ -2,7 +2,7 @@
 
 ## 当前配置
 
-- 源码版本：`0.8.59+76`
+- 源码版本：`0.8.62+79`
 - Bundle ID：`com.vincentchen.earthvillage`（已在 Apple Developer 注册）
 - Team：`ZJ5F7G49LS`（vincent chen）
 - 显示名：地球村
@@ -36,14 +36,17 @@ flutter build ipa --release --export-options-plist=ios/ExportOptions.plist \
 
 ### 已上传构建
 
-- IPA：`build/ios/ipa/english_village.ipa`（~129MB）
-- Version：`0.8.59` / Build：`76`
+- IPA：`build/ios/ipa/english_village.ipa`（~131MB）
+- Version：`0.8.62` / Build：`79`
 - API：`https://api.vincent-tech.cn/v1`
-- Delivery UUID：`a99b7370-7aa3-41b1-b5ff-45ab01ccfac4`
+- Delivery UUID：`195b3e35-7d4f-4a63-a43d-79c50ccb3b51`
 - App ID：`6816596368`
 
 ### 历史构建
 
+- Version：`0.8.59` / Build：`76`
+- API：`https://api.vincent-tech.cn/v1`
+- Delivery UUID：`a99b7370-7aa3-41b1-b5ff-45ab01ccfac4`
 - Version：`0.8.58` / Build：`75`
 - API：`https://api.vincent-tech.cn/v1`
 - Delivery UUID：`01529a2f-6aa9-4f47-8bc2-54b83c283979`
