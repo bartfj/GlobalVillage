@@ -8,6 +8,16 @@ import '../../../core/services/tts_service.dart';
 import '../../../data/models/course.dart';
 import '../../../data/models/learning_language.dart';
 
+/// 中文输入题按答案脚本选择辅助键：汉字题走系统 IME，拼音题保留声调芯片。
+enum ChineseInputScript { hanzi, pinyin }
+
+final _hanziInAnswer = RegExp(r'[\u4e00-\u9fff]');
+
+ChineseInputScript chineseInputScriptFor(String answer) =>
+    _hanziInAnswer.hasMatch(answer)
+    ? ChineseInputScript.hanzi
+    : ChineseInputScript.pinyin;
+
 class LanguageExerciseWidget extends ConsumerStatefulWidget {
   const LanguageExerciseWidget({
     super.key,
@@ -101,10 +111,20 @@ class _LanguageExerciseWidgetState
     'ǜ',
   ];
 
-  List<String> get _specialChars =>
-      widget.exercise.language == LearningLanguage.sanskrit
-      ? _sanskritChars
-      : _chineseChars;
+  bool get _chineseHanziAnswer =>
+      widget.exercise.language == LearningLanguage.chinese &&
+      chineseInputScriptFor(widget.exercise.answer) == ChineseInputScript.hanzi;
+
+  List<String> get _specialChars {
+    if (widget.exercise.language == LearningLanguage.sanskrit) {
+      return _sanskritChars;
+    }
+    if (widget.exercise.language == LearningLanguage.chinese &&
+        !_chineseHanziAnswer) {
+      return _chineseChars;
+    }
+    return const [];
+  }
 
   void _insertChar(String char) {
     final text = _input.text;
@@ -237,33 +257,41 @@ class _LanguageExerciseWidgetState
             enabled: widget.enabled,
             minLines: 1,
             maxLines: 4,
+            keyboardType: TextInputType.text,
+            // 汉字题需系统中文输入法组字；关建议常会锁在拉丁键盘。
             autocorrect: false,
-            enableSuggestions: false,
+            enableSuggestions: _chineseHanziAnswer,
             style: _targetStyle,
             decoration: InputDecoration(
               border: const OutlineInputBorder(),
               labelText: ex.language == LearningLanguage.chinese
-                  ? s.scriptLabelsHanzi
+                  ? (_chineseHanziAnswer
+                        ? s.scriptLabelsHanziOnly
+                        : s.scriptLabelsPinyin)
                   : s.scriptLabelsIast,
               helperText: ex.language == LearningLanguage.chinese
-                  ? s.pinyinKeyboardHint
+                  ? (_chineseHanziAnswer
+                        ? s.hanziKeyboardHint
+                        : s.pinyinKeyboardHint)
                   : s.iastKeyboardHint,
             ),
             onChanged: widget.onChanged,
           ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: [
-              for (final char in _specialChars)
-                ActionChip(
-                  label: Text(char),
-                  visualDensity: VisualDensity.compact,
-                  onPressed: widget.enabled ? () => _insertChar(char) : null,
-                ),
-            ],
-          ),
+          if (_specialChars.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (final char in _specialChars)
+                  ActionChip(
+                    label: Text(char),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: widget.enabled ? () => _insertChar(char) : null,
+                  ),
+              ],
+            ),
+          ],
         ],
       ],
     );

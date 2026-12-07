@@ -404,7 +404,12 @@ class S {
       ? 'Long-press a block to drag and reorder'
       : '长按词块可拖动调整顺序；词库词块长按可查看音标';
   String get scriptLabelsHanzi => isEn ? 'Hanzi / Pinyin' : '汉字 / 拼音';
+  String get scriptLabelsHanziOnly => isEn ? 'Chinese characters' : '汉字';
+  String get scriptLabelsPinyin => isEn ? 'Pinyin' : '拼音';
   String get scriptLabelsIast => isEn ? 'IAST / Devanagari' : 'IAST / 天城体';
+  String get hanziKeyboardHint => isEn
+      ? 'Switch to a Chinese keyboard to type characters'
+      : '请切换到中文输入法输入汉字';
   String get pinyinKeyboardHint => isEn
       ? 'Tone numbers work too: ma4 = mà, lv = lü'
       : '拼音可用数字声调：ma4 = mà，lv = lü';
