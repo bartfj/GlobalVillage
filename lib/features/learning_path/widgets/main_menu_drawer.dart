@@ -7,11 +7,13 @@ import 'package:go_router/go_router.dart';
 import '../../../app/providers.dart';
 import '../../../app/app_strings.dart';
 import '../../../app/theme.dart';
+import '../../../core/services/diagnostic_uploader.dart';
 import '../../../core/services/sync_service.dart';
 import '../../../data/models/course_track.dart';
 import '../../../data/models/learning_language.dart';
 import '../../../data/models/skill_practice.dart';
 import '../../../data/models/tree_growth.dart';
+import '../../../data/sources/api_health.dart';
 import '../../auth/api_base_url_dialog.dart';
 import '../../auth/bind_online_sheet.dart';
 import '../../skill_practice/skill_practice_style.dart';
@@ -24,6 +26,90 @@ String _uiLanguageSubtitle(WidgetRef ref, S s) {
     UiLanguage.english => 'English',
     null => s.uiLanguageAuto,
   };
+}
+
+Future<void> _runManualSync(
+  BuildContext context,
+  WidgetRef ref,
+  S s,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  messenger.hideCurrentSnackBar();
+  messenger.showSnackBar(SnackBar(content: Text(s.manualSyncRunning)));
+  final sync = ref.read(syncServiceProvider);
+  var progressSkipped = sync == null;
+  var progressOk = false;
+  if (sync != null) {
+    await sync.pullMergePush();
+    final phase = ref.read(syncActivityProvider).phase;
+    progressOk = phase == SyncPhase.synced || phase == SyncPhase.idle;
+  }
+  FeedbackFlushResult feedback = FeedbackFlushResult.empty;
+  try {
+    feedback = await ref
+        .read(diagnosticUploaderProvider)
+        .flushPending(userInitiated: true);
+  } catch (_) {
+    // 反馈补发失败不影响进度结果展示。
+  }
+  ref.read(pendingFeedbackTickProvider.notifier).state++;
+  if (!context.mounted) return;
+  messenger.hideCurrentSnackBar();
+  final text = progressSkipped && !ref.read(authProvider).isOnline
+      ? s.manualSyncNeedLogin
+      : s.manualSyncDone(
+          progressOk: progressOk,
+          progressSkipped: progressSkipped,
+          feedbackSent: feedback.sent,
+          feedbackRemaining: feedback.remaining,
+        );
+  messenger.showSnackBar(SnackBar(content: Text(text)));
+}
+
+Future<void> _runServiceCheck(
+  BuildContext context,
+  WidgetRef ref,
+  S s,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  messenger.hideCurrentSnackBar();
+  messenger.showSnackBar(SnackBar(content: Text(s.checkServiceRunning)));
+  final url = ref.read(apiBaseUrlProvider);
+  final result = await checkApiHealth(url);
+  if (!context.mounted) return;
+  messenger.hideCurrentSnackBar();
+  final text = result.ok
+      ? s.checkServiceOk(
+          result.baseUrl,
+          result.elapsedMs,
+          result.detail ?? 'ok',
+        )
+      : s.checkServiceFail(
+          result.baseUrl,
+          result.elapsedMs,
+          result.detail ?? 'error',
+        );
+  await showDialog<void>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(s.checkServiceRow),
+      content: Text(text),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext),
+          child: Text(s.done),
+        ),
+        if (!result.ok)
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              showApiBaseUrlDialog(context);
+            },
+            child: Text(s.serverUrl),
+          ),
+      ],
+    ),
+  );
 }
 
 /// 界面语言选择：自动（跟随课程解释语言）/ 中文 / English
@@ -283,6 +369,18 @@ class MainMenuDrawer extends ConsumerWidget {
                     title: s.serverUrl,
                     subtitle: ref.watch(apiBaseUrlProvider),
                     onTap: () => showApiBaseUrlDialog(context),
+                  ),
+                  _MenuRow(
+                    icon: Icons.cloud_sync_outlined,
+                    color: AppColors.blueDark,
+                    title: s.manualSyncRow,
+                    onTap: () => _runManualSync(context, ref, s),
+                  ),
+                  _MenuRow(
+                    icon: Icons.network_check_rounded,
+                    color: AppColors.greenDark,
+                    title: s.checkServiceRow,
+                    onTap: () => _runServiceCheck(context, ref, s),
                   ),
                   _MenuRow(
                     icon: Icons.sync_alt_rounded,

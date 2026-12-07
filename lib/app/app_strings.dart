@@ -255,6 +255,42 @@ class S {
   String completedCount(int done, int total) =>
       isEn ? '$done/$total completed' : '已通关 $done/$total';
   String get serverUrl => isEn ? 'Server' : '服务地址';
+  String get manualSyncRow => isEn ? 'Sync now' : '立即同步';
+  String get manualSyncRunning => isEn ? 'Syncing…' : '正在同步…';
+  String get manualSyncNeedLogin => isEn
+      ? 'Sign in to sync progress. Pending feedback was retried.'
+      : '登录后可同步进度。已尝试重发待发送反馈。';
+  String manualSyncDone({
+    required bool progressOk,
+    required bool progressSkipped,
+    required int feedbackSent,
+    required int feedbackRemaining,
+  }) {
+    final progress = progressSkipped
+        ? (isEn ? 'Progress sync skipped' : '进度未同步')
+        : (progressOk
+              ? (isEn ? 'Progress synced' : '进度已同步')
+              : (isEn ? 'Progress sync failed' : '进度同步失败'));
+    final feedback = feedbackRemaining == 0
+        ? (isEn
+              ? (feedbackSent > 0
+                    ? 'sent $feedbackSent feedback'
+                    : 'no pending feedback')
+              : (feedbackSent > 0 ? '反馈已送达 $feedbackSent 条' : '无待发送反馈'))
+        : (isEn
+              ? 'feedback: sent $feedbackSent, $feedbackRemaining waiting'
+              : '反馈送达 $feedbackSent 条，仍有 $feedbackRemaining 条待发送');
+    return '$progress · $feedback';
+  }
+
+  String get checkServiceRow => isEn ? 'Check server' : '检查服务';
+  String get checkServiceRunning => isEn ? 'Checking…' : '正在检查…';
+  String checkServiceOk(String url, int ms, String detail) => isEn
+      ? 'Server reachable ($ms ms)\n$url\n$detail'
+      : '服务可达（$ms 毫秒）\n$url\n$detail';
+  String checkServiceFail(String url, int ms, String detail) => isEn
+      ? 'Server unreachable ($ms ms)\n$url\n$detail'
+      : '服务不可达（$ms 毫秒）\n$url\n$detail';
   String get feedbackRow => isEn ? 'Send feedback' : '反馈问题';
   String get feedbackHint => isEn ? 'What happened? (Optional)' : '发生了什么（可以不填）';
   String get feedbackScreenshot => isEn ? 'Feedback screenshot' : '反馈截图';
