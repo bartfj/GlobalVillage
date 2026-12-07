@@ -50,14 +50,16 @@ class DiagnosticUploader {
   final AuthState Function() _readAuth;
   final _sending = <String, Future<bool>>{};
 
-  /// 打包尚未入队的事件并发送全部待发送报告。全部成功返回 true。
+  /// 自动补发（启动/回前台）。账号或服务地址不匹配的条目跳过，等用户手动重试。
   Future<bool> flush() async {
     final result = await flushPending();
     return result.allSent;
   }
 
-  /// 与 [flush] 相同，但返回送达统计与最近失败原因。
-  Future<FeedbackFlushResult> flushPending() async {
+  /// 发送待发送报告。[userInitiated] 为真时也重试 auth/base_url 不匹配项。
+  Future<FeedbackFlushResult> flushPending({
+    bool userInitiated = false,
+  }) async {
     final accountId = _accountId(_readAuth());
     await _log.enqueueUnsent(
       installId: await _settings.ensureInstallId(),
@@ -67,6 +69,10 @@ class DiagnosticUploader {
     String? lastError;
     for (final report in _log.pendingReports.toList()) {
       final id = report.report['reportId'];
+      if (!userInitiated && _isStickyClientError(report.lastError)) {
+        lastError ??= report.lastError;
+        continue;
+      }
       if (await _sendReport(report)) {
         sent++;
         continue;
@@ -87,6 +93,9 @@ class DiagnosticUploader {
       lastError: lastError,
     );
   }
+
+  static bool _isStickyClientError(String? code) =>
+      code == 'auth_mismatch' || code == 'base_url_mismatch';
 
   int get pendingCount => _log.pendingCount;
 
@@ -171,12 +180,22 @@ class DiagnosticUploader {
   }
 
   Future<void> _fail(String id, String code) async {
-    await _log.record(
-      level: 'error',
-      kind: 'report_upload',
-      message: 'reportId=$id reason=$code',
-      queued: true,
-    );
+    // 同一原因短时间内只记一条诊断，避免每次自动 flush 刷屏。
+    final recentSame = _log.pendingReports.any((pending) {
+      if (pending.report['reportId'] != id) return false;
+      if (pending.lastError != code) return false;
+      final at = pending.lastAttemptAt;
+      if (at == null) return false;
+      return DateTime.now().toUtc().difference(at) < const Duration(minutes: 5);
+    });
+    if (!recentSame) {
+      await _log.record(
+        level: 'error',
+        kind: 'report_upload',
+        message: 'reportId=$id reason=$code',
+        queued: true,
+      );
+    }
     await _log.recordAttempt(id, code);
   }
 

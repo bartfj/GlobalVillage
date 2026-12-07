@@ -53,10 +53,13 @@ class ReportApi {
         ..followRedirects = !includesScreenshot
         ..headers.addAll(headers)
         ..body = jsonEncode(report);
+      // 截图体积更大，给更长超时，减少偶发 network 失败。
       response = await _client
           .send(request)
           .then(http.Response.fromStream)
-          .timeout(const Duration(seconds: 10));
+          .timeout(
+            Duration(seconds: includesScreenshot ? 30 : 10),
+          );
     } on ReportSubmitException {
       rethrow;
     } catch (_) {

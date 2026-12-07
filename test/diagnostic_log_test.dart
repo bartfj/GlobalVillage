@@ -298,7 +298,10 @@ void main() {
     expect(log.pendingReports.single.lastError, 'http_503');
 
     auth = const AuthState(userKey: 'online:account-b', accessToken: 'b');
-    expect(await uploader.flushPending(), isNot(FeedbackFlushResult.empty));
+    expect(
+      await uploader.flushPending(userInitiated: true),
+      isNot(FeedbackFlushResult.empty),
+    );
     expect(log.pendingReports.single.lastError, 'auth_mismatch');
     expect(
       log.events.where(
@@ -307,6 +310,18 @@ void main() {
             (e['message'] as String).contains('auth_mismatch'),
       ),
       isNotEmpty,
+    );
+
+    final before = log.events
+        .where((e) => e['kind'] == 'report_upload')
+        .length;
+    // 自动补发跳过账号不匹配项，不再反复打诊断。
+    final auto = await uploader.flushPending();
+    expect(auto.remaining, 1);
+    expect(auto.lastError, 'auth_mismatch');
+    expect(
+      log.events.where((e) => e['kind'] == 'report_upload').length,
+      before,
     );
   });
 }

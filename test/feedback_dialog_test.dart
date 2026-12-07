@@ -50,7 +50,7 @@ class _Uploader implements DiagnosticUploader {
   Future<bool> flush() async => (await flushPending()).allSent;
 
   @override
-  Future<FeedbackFlushResult> flushPending() async {
+  Future<FeedbackFlushResult> flushPending({bool userInitiated = false}) async {
     flushCalls++;
     return flushResult;
   }

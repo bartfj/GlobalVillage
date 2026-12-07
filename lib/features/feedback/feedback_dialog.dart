@@ -20,7 +20,7 @@ Future<void> showFeedbackDialog(BuildContext context, WidgetRef ref) {
       s: s,
       pick: pick,
       submit: uploader.submitFeedback,
-      flush: uploader.flushPending,
+      flush: () => uploader.flushPending(userInitiated: true),
       discardAll: uploader.discardAllPending,
       pendingCount: () => uploader.pendingCount,
       onPendingChanged: () {
