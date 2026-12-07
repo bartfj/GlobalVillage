@@ -57,6 +57,18 @@ bool speechEngineShouldRetry(
   return false;
 }
 
+/// 空结果时按识别错误码给出可行动提示，避免界面像「没反应」。
+String speechEmptyHint(String? errorMsg) {
+  final msg = (errorMsg ?? '').toLowerCase();
+  if (msg.contains('network')) {
+    return '网络异常，识别失败，请检查网络后点麦克风重试';
+  }
+  if (msg.contains('speech_timeout') || msg.contains('timeout')) {
+    return '识别超时，请靠近麦克风大声朗读后再试';
+  }
+  return '没听清，再试一次；或确认已跟读后点"跟读完成"';
+}
+
 /// 跟读题：播放原音 -> 用户跟读 -> 语音识别打分。
 /// 优先用系统语音识别；系统无识别服务时自动切换内置离线识别
 /// （sherpa-onnx，纯本地）；麦克风权限被拒或识别不可用时，
@@ -123,6 +135,9 @@ class _SpeakingWidgetState extends ConsumerState<SpeakingWidget> {
 
   /// 识别结束但没听清任何内容（用户没说话/环境太安静/服务无响应）
   bool _emptyResult = false;
+
+  /// 最近一次识别错误码，用于空结果时给出具体提示。
+  String? _lastSpeechError;
 
   /// 正在打开识别器。这段时间按钮不再连点，避免多次 initialize 叠在一起。
   bool _preparing = false;
@@ -241,6 +256,7 @@ class _SpeakingWidgetState extends ConsumerState<SpeakingWidget> {
     recordDiagnosticError('speech', error.errorMsg);
     if (!mounted || !_listening || _usingOffline || _gotFinal) return;
     _startFailureHandled = true;
+    _lastSpeechError = error.errorMsg;
     if (speechEngineShouldRetry(
       error.errorMsg,
       error.permanent,
@@ -248,10 +264,13 @@ class _SpeakingWidgetState extends ConsumerState<SpeakingWidget> {
       hadWords: _recognized.trim().isNotEmpty,
     )) {
       _listenAttempts++;
-      _listening = false;
       _retryPending = true;
       _stopTimer?.cancel();
       _statusGrace?.cancel();
+      setState(() {
+        _listening = false;
+        _preparing = true;
+      });
       unawaited(_retrySystemListening());
       return;
     }
@@ -315,6 +334,7 @@ class _SpeakingWidgetState extends ConsumerState<SpeakingWidget> {
         _recognized = '';
         _lastScore = null;
         _emptyResult = false;
+        _lastSpeechError = null;
       });
       HapticFeedback.lightImpact();
       // pauseFor 从开麦起算。先留出读完提示的时间，收到首个词后再缩短停顿。
@@ -372,6 +392,7 @@ class _SpeakingWidgetState extends ConsumerState<SpeakingWidget> {
     _stopTimer?.cancel();
     _stopTimer = Timer(speakingSessionLimit, () {
       if (mounted && _listening && !_usingOffline) {
+        _lastSpeechError ??= 'error_speech_timeout';
         _speech.stop();
         _onListenDone();
       }
@@ -461,9 +482,13 @@ class _SpeakingWidgetState extends ConsumerState<SpeakingWidget> {
       _recognized = '';
       _lastScore = null;
       _emptyResult = false;
+      _lastSpeechError = null;
     });
     _stopTimer = Timer(speakingListenFor, () {
-      if (mounted && _listening) _stopOffline();
+      if (mounted && _listening) {
+        _lastSpeechError ??= 'error_speech_timeout';
+        _stopOffline();
+      }
     });
   }
 
@@ -519,6 +544,7 @@ class _SpeakingWidgetState extends ConsumerState<SpeakingWidget> {
       _listening = false;
       _lastScore = score;
       _emptyResult = spoken.isEmpty;
+      if (spoken.isNotEmpty) _lastSpeechError = null;
     });
     if (spoken.isEmpty) return;
     // 达标则提交原句（判对）；不达标提交识别原文（判错，触发重做）
@@ -647,7 +673,20 @@ class _SpeakingWidgetState extends ConsumerState<SpeakingWidget> {
           ],
           if (_emptyResult) ...[
             const SizedBox(height: 16),
-            const Text('没听清，再试一次；或确认已跟读后点"跟读完成"', textAlign: TextAlign.center),
+            Text(
+              speechEmptyHint(_lastSpeechError),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                color: AppColors.redDark,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '可再点麦克风重试',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             const SizedBox(height: 8),
             Center(
               child: TextButton.icon(
